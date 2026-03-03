@@ -1,0 +1,33 @@
+<div>
+  <h2>Détails du Jardin</h2>
+  
+  <div *ngIf="jardin">
+    <table border="1">
+      <tr>
+        <td><strong>ID:</strong></td>
+        <td>{{ jardin.id }}</td>
+      </tr>
+      <tr>
+        <td><strong>Adresse:</strong></td>
+        <td>{{ jardin.adresse }}</td>
+      </tr>
+      <tr>
+        <td><strong>Surface:</strong></td>
+        <td>{{ jardin.surface }} m²</td>
+      </tr>
+      <tr>
+        <td><strong>Date d'entretien:</strong></td>
+        <td>{{ jardin.dateEntretien | date:'dd/MM/yyyy' }}</td>
+      </tr>
+      <tr>
+        <td><strong>Status:</strong></td>
+        <td>{{ jardin.status ? 'Actif' : 'Inactif' }}</td>
+      </tr>
+    </table>
+  </div>
+  
+  <div>
+    <button (click)="onEdit()">Modifier</button>
+    <button (click)="onBack()">Retour</button>
+  </div>
+</div>

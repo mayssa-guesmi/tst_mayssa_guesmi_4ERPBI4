@@ -1,0 +1,52 @@
+<div>
+  <h2>Modifier un Jardin</h2>
+  
+  <form [formGroup]="jardinForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="adresse">Adresse *</label>
+      <input 
+        type="text" 
+        id="adresse" 
+        formControlName="adresse">
+      <div *ngIf="jardinForm.get('adresse')?.invalid && jardinForm.get('adresse')?.touched">
+        <span *ngIf="jardinForm.get('adresse')?.errors?.['required']">L'adresse est requise.</span>
+        <span *ngIf="jardinForm.get('adresse')?.errors?.['minlength']">L'adresse doit contenir au moins 5 caractères.</span>
+      </div>
+    </div>
+
+    <div>
+      <label for="surface">Surface (m²) *</label>
+      <input 
+        type="number" 
+        id="surface" 
+        formControlName="surface">
+      <div *ngIf="jardinForm.get('surface')?.invalid && jardinForm.get('surface')?.touched">
+        <span *ngIf="jardinForm.get('surface')?.errors?.['required']">La surface est requise.</span>
+        <span *ngIf="jardinForm.get('surface')?.errors?.['min']">La surface doit être au minimum 50 m².</span>
+      </div>
+    </div>
+
+    <div>
+      <label for="dateEntretien">Date d'entretien *</label>
+      <input 
+        type="date" 
+        id="dateEntretien" 
+        formControlName="dateEntretien">
+      <div *ngIf="jardinForm.get('dateEntretien')?.invalid && jardinForm.get('dateEntretien')?.touched">
+        <span>La date d'entretien est requise.</span>
+      </div>
+    </div>
+
+    <div>
+      <label>
+        <input 
+          type="checkbox" 
+          formControlName="status">
+        Actif
+      </label>
+    </div>
+
+    <button type="submit" [disabled]="!jardinForm.valid">Modifier</button>
+    <button type="button" (click)="onCancel()">Annuler</button>
+  </form>
+</div>
